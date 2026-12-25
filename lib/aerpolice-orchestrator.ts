@@ -16,6 +16,7 @@
 // ============================================================================
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { internalHeaders } from '@/lib/site-auth'
 import { isSourceDue } from '@/lib/source-scheduling'
 
 const envInt = (name: string, fallback: number): number => {
@@ -126,7 +127,7 @@ async function callDiscoverAerpolice(
     try {
       const res = await fetch(`${appUrl}/api/ai/discover-aerpolice`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...internalHeaders() },
         body: JSON.stringify({ source_id: target.id, dry_run: false, research_ai: 'claude', lookback_days: lookbackDays }),
       })
       const data = (await res.json().catch(() => null)) as DiscoverAerpoliceResponse | null

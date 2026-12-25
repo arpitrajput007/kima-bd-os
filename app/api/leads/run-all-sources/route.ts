@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { internalHeaders } from '@/lib/site-auth'
 import { createClient } from '@supabase/supabase-js'
 import { isSourceDue } from '@/lib/source-scheduling'
 
@@ -57,7 +58,7 @@ export async function POST(req: NextRequest) {
       sources.map(source =>
         fetch(`${appUrl}/api/ai/discover`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', ...internalHeaders() },
           body: JSON.stringify({ source_id: source.id }),
         })
           .then(r => r.json())

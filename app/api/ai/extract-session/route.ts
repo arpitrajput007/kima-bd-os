@@ -1,4 +1,5 @@
 import OpenAI from 'openai'
+import { internalHeaders } from '@/lib/site-auth'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 
@@ -73,7 +74,7 @@ Return JSON: { "summary": "...", "feedback_points": ["...", "..."] }`,
     // Call the learn pipeline with the full transcript as text input
     const learnResponse = await fetch(`${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/api/ai/learn`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...internalHeaders() },
       body: JSON.stringify({
         type: 'text',
         content: `${sourceName}\n\nSESSION SUMMARY:\n${summary}\n\nFEEDBACK POINTS:\n${feedbackPoints.join('\n')}\n\nFULL TRANSCRIPT:\n${transcript}`,

@@ -22,6 +22,7 @@
 // ============================================================================
 
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { internalHeaders } from '@/lib/site-auth'
 import { MONITORING_SURFACES } from '@/lib/aerseal-discovery'
 import { isSourceDueByHours } from '@/lib/source-scheduling'
 import {
@@ -168,7 +169,7 @@ async function callDiscoverAerseal(
     try {
       const res = await fetch(`${appUrl}/api/ai/discover-aerseal`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...internalHeaders() },
         body: JSON.stringify({
           surface_key: target.surface_key,
           dry_run: false,
